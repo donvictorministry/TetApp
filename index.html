@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>COC Training Portal — Chris Online Community</title>
+
+<!-- ═══ PWA META ═══ -->
+<meta name="application-name" content="COC Training Portal">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="COC Portal">
+<meta name="theme-color" content="#1877F2" id="theme-color-meta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="msapplication-TileColor" content="#1877F2">
+
+<!-- ═══ OPEN GRAPH (Facebook & WhatsApp sharing) ═══ -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="COC Leaders Training Portal — Chris Online Community">
+<meta property="og:description" content="Raising 100 administrators — men of valour and women of distinction — who walk in wisdom, lead with discipline, and serve with purpose. Join our 2026 Capacity Building Training.">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/1877F2/FFFFFF?text=COC+Leaders+Training+Portal">
+<meta property="og:url" content="https://your-github-pages-url.github.io">
+<meta property="og:site_name" content="Chris Online Community">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="COC Leaders Training Portal">
+<meta name="twitter:description" content="Capacity Building Training 2026 — Leaders Walking in Wisdom, Discipline & Purpose.">
+
+<!-- ═══ FONTS ═══ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<style>
+/* ══════════════════════════════════════════════════════
+   MATERIAL DESIGN 3 — COC THEME SYSTEM
+══════════════════════════════════════════════════════ */
+:root {
+  /* MD3 Primary — Facebook Blue */
+  --md-primary:          #1877F2;
+  --md-on-primary:       #FFFFFF;
+  --md-primary-container:#D3E4FD;
+  --md-on-primary-cont:  #001C41;
+
+  /* MD3 Secondary */
+  --md-secondary:        #0EA5E9;
+  --md-on-secondary:     #FFFFFF;
+
+  /* MD3 Surface */
+  --md-surface:          #F8FAFF;
+  --md-surface-1:        #FFFFFF;
+  --md-surface-2:        #EEF3FC;
+  --md-on-surface:       #1A2540;
+  --md-on-surface-var:   #5A6B8A;
+  --md-outline:          #CAD3E8;
+  --md-outline-var:      #E4EAF6;
+
+  /* MD3 Error */
+  --md-error:            #BA1A1A;
+  --md-error-container:  #FFDAD6;
+
+  /* MD3 Success */
+  --md-success:          #1B6B3A;
+  --md-success-container:#C8F5D8;
+
+  /* Elevation shadows (MD3 tonal elevation) */
+  --el1: 0 1px 3px rgba(24,119,242,.12), 0 1px 2px rgba(24,119,242,.08);
+  --el2: 0 3px 8px rgba(24,119,242,.14), 0 2px 4px rgba(24,119,242,.08);
+  --el3: 0 6px 18px rgba(24,119,242,.18), 0 3px 8px rgba(24,119,242,.1);
+
+  /* Sizing */
+  --hdr-h: 112px;   /* DOUBLED header */
+  --ftr-h: 64px;
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-xl: 32px;
+
+  /* Base font size bump +20% */
+  font-size: 19.2px; /* 16 * 1.20 */
+}
+
+[data-theme="dark"] {
+  --md-primary:          #9FBAFF;
+  --md-on-primary:       #002FA5;
+  --md-primary-container:#0040C2;
+  --md-on-primary-cont:  #DCE4FF;
+  --md-secondary:        #7DD4F8;
+  --md-on-secondary:     #003548;
+  --md-surface:          #0D1525;
+  --md-surface-1:        #182338;
+  --md-surface-2:        #1E2D44;
+  --md-on-surface:       #DAE4F7;
+  --md-on-surface-var:   #8DA0C4;
+  --md-outline:          #3A4E6E;
+  --md-outline-var:      #243044;
+  --md-error:            #FFB4AB;
+  --md-error-container:  #93000A;
+  --md-success:          #72DBA0;
+  --md-success-container:#004720;
+  --el1: 0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
+  --el2: 0 3px 8px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.3);
+  --el3: 0 6px 18px rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.35);
+}
+
+/* ══ RESET & BASE ══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  overflow-x: hidden;
+  /* Fixed layout: only content zone scrolls */
+  display: flex; flex-direction: column;
+  height: 100dvh; height: 100vh;
+}
+h1, h2, h3, h4 { font-family: 'Cinzel', serif; line-height: 1.25; }
+a { color: var(--md-primary); }
+input, textarea, button, select { font-family: 'Nunito', sans-serif; }
+
+/* ══════════════════════════════════════════════════════
+   LAYOUT — FIXED HEADER, SCROLLING CONTENT, FIXED FOOTER
+══════════════════════════════════════════════════════ */
+#hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: var(--hdr-h);
+  background: var(--md-primary);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.35);
+  flex-shrink: 0;
+}
+#content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: var(--hdr-h);
+  margin-bottom: var(--ftr-h);
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+#footer-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+  height: var(--ftr-h);
+  background: var(--md-surface-1);
+  border-top: 1px solid var(--md-outline-var);
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.12);
+}
+
+/* ══ HEADER INTERNALS ══ */
+#hdr-logo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  border: 3px solid rgba(255,255,255,.55);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+#hdr-logo img { width: 100%; height: 100%; object-fit: cover; }
+.logo-placeholder {
+  color: #fff; font-size: 10px; text-align: center;
+  line-height: 1.4; font-family: 'Nunito', sans-serif;
+  font-weight: 700; padding: 4px;
+}
+#hdr-center {
+  flex: 1; text-align: center; padding: 0 12px;
+}
+#hdr-title {
+  font-family: 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(.9rem, 2.5vw, 1.25rem);
+  color: #fff; letter-spacing: .08em;
+  text-transform: uppercase; line-height: 1.2;
+}
+#hdr-subtitle {
+  font-size: .72rem; color: rgba(255,255,255,.75);
+  margin-top: 3px; letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#hdr-actions {
+  display: flex; gap: 8px; align-items: center; flex-shrink: 0;
+}
+.hdr-icon-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,.15); border: none; cursor: pointer;
+  color: #fff; font-size: 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s; flex-shrink: 0;
+}
+.hdr-icon-btn:hover { background: rgba(255,255,255,.28); }
+
+/* ══════════════════════════════════════════════════════
+   HERO SLIDESHOW — SLIDE IN / SLIDE OUT (NO FADE)
+══════════════════════════════════════════════════════ */
+#hero {
+  position: relative; width: 100%; height: 300px;
+  overflow: hidden; background: #060f1e;
+}
+/* Slides use translateX only — zero opacity changes */
+.hslide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px 28px; text-align: center;
+  transform: translateX(100%); /* starts OFF-SCREEN RIGHT */
+  transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+.hslide.active {
+  transform: translateX(0); /* slides IN */
+  pointer-events: auto;
+}
+.hslide.exit-left {
+  transform: translateX(-100%); /* slides OUT LEFT */
+}
+.hslide.exit-right {
+  transform: translateX(100%); /* slides OUT RIGHT (back nav) */
+}
+.hslide .slide-emoji { font-size: 2.8rem; margin-bottom: 10px; line-height: 1; }
+.hslide .slide-title {
+  font-family: 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(1.1rem, 3.5vw, 1.85rem);
+  color: #fff; line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6); max-width: 600px;
+}
+.hslide .slide-sub {
+  font-size: clamp(.8rem, 2vw, .95rem);
+  color: rgba(255,255,255,.85); margin-top: 8px;
+  max-width: 540px; line-height: 1.55;
+}
+.hslide .slide-tag {
+  margin-top: 10px;
+  background: rgba(255,255,255,.2); color: #fff;
+  font-size: .72rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 50px;
+  display: inline-block;
+}
+/* Hero nav arrows */
+.hero-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.18); border: none; cursor: pointer;
+  color: #fff; font-size: 1.4rem;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 5; transition: background .2s;
+}
+.hero-arrow:hover { background: rgba(255,255,255,.32); }
+#h-prev { left: 10px; }
+#h-next { right: 10px; }
+/* Dots */
+#hdots {
+  position: absolute; bottom: 10px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 6px; z-index: 5;
+}
+.hdot {
+  width: 28px; height: 4px; border-radius: 4px;
+  background: rgba(255,255,255,.35); border: none; cursor: pointer;
+  transition: background .3s, width .3s;
+}
+.hdot.on { background: #fff; width: 40px; }
+/* Loading skeleton for hero */
+.hero-loading {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, #0d1a3a 25%, #1a2f5c 50%, #0d1a3a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ══════════════════════════════════════════════════════
+   INFO CARDS
+══════════════════════════════════════════════════════ */
+#cards {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px; max-width: 960px; margin: 28px auto 0;
+  padding: 0 16px;
+}
+@media (max-width: 640px) { #cards { grid-template-columns: repeat(2, 1fr); } }
+.icard {
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-var);
+  border-top: 4px solid var(--md-primary);
+  border-radius: var(--radius-m);
+  padding: 22px 12px 18px;
+  text-align: center; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: var(--el1);
+}
+.icard:hover { transform: translateY(-6px); box-shadow: var(--el3); }
+.icard:active { transform: scale(.97); }
+.icard i { font-size: 2.2rem; color: var(--md-primary); display: block; margin-bottom: 9px; }
+.icard span {
+  font-family: 'Cinzel', serif; font-size: .7rem; font-weight: 700;
+  color: var(--md-primary); text-transform: uppercase; letter-spacing: .09em;
+}
+
+/* ══════════════════════════════════════════════════════
+   WELCOME
+══════════════════════════════════════════════════════ */
+#welcome {
+  max-width: 760px; margin: 28px auto 0;
+  padding: 0 16px; text-align: center;
+}
+#welcome h2 { font-size: clamp(1rem, 2.8vw, 1.45rem); color: var(--md-primary); line-height: 1.45; }
+#welcome p { color: var(--md-on-surface-var); margin-top: 10px; line-height: 1.75; }
+
+/* ══════════════════════════════════════════════════════
+   ATTEND BUTTON
+══════════════════════════════════════════════════════ */
+#attend-wrap { text-align: center; padding: 30px 16px 0; }
+#attend-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--md-primary); color: var(--md-on-primary);
+  border: none; cursor: pointer;
+  font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 900;
+  letter-spacing: .06em; padding: 18px 48px; border-radius: 50px;
+  box-shadow: 0 6px 24px rgba(24,119,242,.5);
+  animation: pulse-attend 2.5s ease-in-out infinite;
+  transition: transform .2s; position: relative; overflow: hidden;
+}
+#attend-btn::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50px;
+  background: rgba(255,255,255,0);
+  transition: background .2s;
+}
+#attend-btn:hover { animation: none; transform: scale(1.05); box-shadow: 0 8px 36px rgba(24,119,242,.68); }
+#attend-btn:hover::after { background: rgba(255,255,255,.08); }
+@keyframes pulse-attend {
+  0%, 100% { box-shadow: 0 6px 24px rgba(24,119,242,.5); }
+  50% { box-shadow: 0 6px 44px rgba(24,119,242,.78), 0 0 0 16px rgba(24,119,242,.1); }
+}
+
+/* ══════════════════════════════════════════════════════
+   PWA INSTALL / SHARE ROW
+══════════════════════════════════════════════════════ */
+#pwa-row {
+  display: flex; justify-content: center; gap: 14px;
+  padding: 24px 16px 0; flex-wrap: wrap;
+}
+.pwa-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 2px solid var(--md-primary); color: var(--md-primary);
+  background: var(--md-primary-container);
+  font-family: 'Cinzel', serif; font-size: .82rem; font-weight: 700;
+  letter-spacing: .05em; padding: 12px 22px; border-radius: 50px;
+  cursor: pointer; transition: all .2s; box-shadow: var(--el1);
+}
+.pwa-btn:hover { background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--el2); }
+.pwa-btn i { font-size: 1.15rem; }
+
+/* ══════════════════════════════════════════════════════
+   QUIZ SECTION
+══════════════════════════════════════════════════════ */
+#quiz-sec { display: none; max-width: 780px; margin: 28px auto 60px; padding: 0 16px; }
+.scard {
+  background: var(--md-surface-1);
+  border-radius: var(--radius-l); border: 1px solid var(--md-outline-var);
+  padding: 28px 24px; margin-bottom: 22px; box-shadow: var(--el2);
+}
+.scard-h {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.1rem; color: var(--md-primary);
+  border-bottom: 2px solid var(--md-outline-var);
+  padding-bottom: 14px; margin-bottom: 20px;
+}
+.scard-h i { font-size: 1.45rem; color: var(--md-secondary); }
+
+/* Timer */
+#quiz-timer {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--md-error-container); color: var(--md-error);
+  border: 1px solid rgba(186,26,26,.3);
+  border-radius: var(--radius-m); padding: 12px 18px;
+  font-weight: 900; font-size: 1.05rem; margin-bottom: 22px;
+  transition: all .4s;
+}
+[data-theme="dark"] #quiz-timer { background: #4A0000; color: #FFB4AB; }
+#quiz-timer.done { background: var(--md-success-container); color: var(--md-success); }
+[data-theme="dark"] #quiz-timer.done { background: #003818; color: var(--md-success); }
+
+/* Question blocks */
+.qblk {
+  margin-bottom: 20px; padding: 18px;
+  background: var(--md-surface-2);
+  border-radius: var(--radius-m);
+  border-left: 5px solid var(--md-secondary);
+}
+.qtxt { font-weight: 800; font-size: .98rem; color: var(--md-on-surface); margin-bottom: 12px; line-height: 1.55; }
+.olbl {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border: 1.5px solid var(--md-outline);
+  border-radius: var(--radius-s); margin-bottom: 8px; cursor: pointer;
+  background: var(--md-surface-1);
+  transition: background .15s, border-color .15s;
+  user-select: none;
+}
+.olbl:hover { background: var(--md-primary-container); border-color: var(--md-primary); }
+.olbl:has(input:checked) { background: var(--md-primary-container); border-color: var(--md-primary); }
+[data-theme="dark"] .olbl:has(input:checked) { background: #1e3a6e; border-color: var(--md-primary); }
+.olbl input[type=radio] { accent-color: var(--md-primary); width: 18px; height: 18px; flex-shrink: 0; }
+.okey { font-weight: 900; color: var(--md-primary); min-width: 24px; font-size: .95rem; }
+.otxt { font-size: .94rem; color: var(--md-on-surface); }
+
+/* Reflection */
+.rblk { margin-bottom: 18px; }
+.rblk label { display: block; font-weight: 700; font-size: .94rem; margin-bottom: 7px; color: var(--md-on-surface); }
+.rblk textarea {
+  width: 100%; min-height: 96px; padding: 12px 14px;
+  border: 1.5px solid var(--md-outline); border-radius: var(--radius-m);
+  background: var(--md-surface-2); color: var(--md-on-surface);
+  font-family: 'Nunito', sans-serif; font-size: .95rem;
+  resize: vertical; outline: none; transition: border-color .15s; line-height: 1.65;
+}
+.rblk textarea:focus { border-color: var(--md-primary); box-shadow: 0 0 0 3px rgba(24,119,242,.15); }
+
+/* Submit button */
+.sbtn {
+  width: 100%; background: var(--md-primary); color: var(--md-on-primary);
+  border: none; cursor: pointer;
+  font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 900;
+  letter-spacing: .05em; padding: 18px; border-radius: var(--radius-m);
+  box-shadow: 0 4px 20px rgba(24,119,242,.4);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: background .2s, transform .15s, opacity .2s;
+  position: relative; overflow: hidden;
+}
+.sbtn:hover:not(:disabled) { background: #1360D4; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(24,119,242,.5); }
+.sbtn:active:not(:disabled) { transform: scale(.98); }
+.sbtn:disabled { opacity: .55; cursor: not-allowed; }
+.spin { animation: spn .85s linear infinite; display: none; }
+@keyframes spn { to { transform: rotate(360deg); } }
+
+/* Ripple on buttons */
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.3);
+  transform: scale(0);
+  animation: ripple-anim .6s linear;
+  pointer-events: none;
+}
+@keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+/* Scripture */
+.scripture {
+  font-style: italic; background: var(--md-primary-container);
+  border-left: 5px solid var(--md-primary);
+  padding: 14px 18px; border-radius: var(--radius-m);
+  margin-bottom: 16px; font-size: .97rem;
+  color: var(--md-on-primary-cont); line-height: 1.7;
+}
+[data-theme="dark"] .scripture { background: #0F2550; color: var(--md-on-surface); }
+.rbox {
+  background: var(--md-primary-container);
+  border: 1px solid rgba(24,119,242,.25);
+  border-radius: var(--radius-m); padding: 16px 18px; margin-top: 16px;
+}
+[data-theme="dark"] .rbox { background: #0F2550; }
+.rbox strong { display: block; margin-bottom: 5px; font-size: .97rem; color: var(--md-on-surface); }
+.rbox p { font-style: italic; font-size: .92rem; color: var(--md-on-surface-var); line-height: 1.65; }
+
+/* ══════════════════════════════════════════════════════
+   CTA BUTTONS ROW
+══════════════════════════════════════════════════════ */
+#cta-row {
+  display: flex; justify-content: center; gap: 16px;
+  padding: 32px 16px; flex-wrap: wrap;
+}
+.cta-icon-btn {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; transition: transform .2s, box-shadow .2s;
+  box-shadow: var(--el2); text-decoration: none;
+}
+.cta-icon-btn:hover { transform: translateY(-4px) scale(1.08); box-shadow: var(--el3); }
+.cta-icon-btn:active { transform: scale(.95); }
+.cta-email { background: #EA4335; color: #fff; }
+.cta-phone { background: #34A853; color: #fff; }
+.cta-wa    { background: #25D366; color: #fff; }
+.cta-fb    { background: #1877F2; color: #fff; }
+
+/* ══════════════════════════════════════════════════════
+   FULL-SCREEN MODALS (MD3)
+══════════════════════════════════════════════════════ */
+.mover {
+  display: none; position: fixed; inset: 0;
+  z-index: 2000; background: var(--md-surface);
+  overflow-y: auto; overflow-x: hidden;
+  flex-direction: column;
+  animation: mslide-in .32s cubic-bezier(.2,.0,.0,1);
+}
+.mover.open { display: flex; }
+@keyframes mslide-in { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.mhdr {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--md-primary); padding: 20px 20px 18px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.mhdr h2 {
+  font-family: 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  color: #fff; flex: 1; letter-spacing: .04em;
+}
+.mhdr i.modal-icon { font-size: 1.8rem; color: rgba(255,255,255,.9); }
+.mcls {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: none; cursor: pointer;
+  background: rgba(255,255,255,.18); color: #fff;
+  font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+  transition: background .2s; flex-shrink: 0;
+}
+.mcls:hover { background: rgba(255,255,255,.32); }
+.mbody { padding: 28px 20px 40px; max-width: 760px; width: 100%; margin: 0 auto; }
+.mbody p { color: var(--md-on-surface-var); line-height: 1.8; margin-bottom: 14px; font-size: .97rem; }
+.mbody ul { list-style: none; padding: 0; margin: 0; }
+.mbody ul li {
+  padding: 12px 16px 12px 48px; position: relative;
+  border-bottom: 1px solid var(--md-outline-var);
+  color: var(--md-on-surface-var); line-height: 1.7;
+}
+.mbody ul li::before {
+  content: '✦'; position: absolute; left: 16px; top: 13px;
+  color: var(--md-primary); font-size: 1rem;
+}
+.mbody .highlight-card {
+  background: var(--md-primary-container);
+  border-radius: var(--radius-m); padding: 18px 20px;
+  margin: 16px 0; border-left: 5px solid var(--md-primary);
+}
+[data-theme="dark"] .mbody .highlight-card { background: #0F2550; }
+.mbody .highlight-card p { color: var(--md-on-primary-cont); margin: 0; font-weight: 700; }
+[data-theme="dark"] .mbody .highlight-card p { color: var(--md-on-surface); }
+.read-more-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px; color: var(--md-primary);
+  font-weight: 800; font-size: .9rem; cursor: pointer;
+  background: none; border: none; padding: 0;
+  transition: gap .2s;
+}
+.read-more-btn:hover { gap: 10px; }
+.read-more-content { display: none; margin-top: 12px; }
+.read-more-content.visible { display: block; }
+.section-divider {
+  height: 1px; background: var(--md-outline-var); margin: 20px 0;
+}
+/* Founder card */
+.founder-card {
+  background: var(--md-surface-2);
+  border-radius: var(--radius-l); overflow: hidden;
+  box-shadow: var(--el2); margin-bottom: 22px;
+}
+.founder-banner {
+  height: 120px;
+  background: linear-gradient(135deg, var(--md-primary), var(--md-secondary));
+}
+.founder-body { padding: 0 24px 24px; text-align: center; margin-top: -50px; }
+.founder-pic {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--md-primary), var(--md-secondary));
+  border: 4px solid var(--md-surface-1);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px; font-size: 2.6rem; color: #fff;
+  box-shadow: var(--el2);
+  overflow: hidden;
+}
+.founder-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.founder-name { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--md-on-surface); margin-bottom: 4px; }
+.founder-badge {
+  display: inline-block; background: var(--md-primary); color: var(--md-on-primary);
+  font-size: .72rem; font-weight: 700; padding: 4px 14px; border-radius: 50px;
+  letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px;
+}
+.portfolio-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--md-primary); font-weight: 800; text-decoration: none;
+  font-size: .92rem; margin-top: 10px;
+}
+.portfolio-link:hover { text-decoration: underline; }
+
+/* Attendance form */
+.afield { margin-bottom: 18px; }
+.afield label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 8px; color: var(--md-on-surface); }
+.afield input {
+  width: 100%; padding: 14px 16px;
+  border: 1.5px solid var(--md-outline); border-radius: var(--radius-m);
+  background: var(--md-surface-2); color: var(--md-on-surface);
+  font-family: 'Nunito', sans-serif; font-size: .97rem;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.afield input:focus {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px rgba(24,119,242,.15);
+}
+
+/* Feedback modal */
+#fbkm .mbody { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; }
+.ficon { font-size: 4rem; margin-bottom: 14px; }
+.ftitle { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--md-primary); margin-bottom: 10px; }
+.fmsg { color: var(--md-on-surface-var); line-height: 1.75; max-width: 380px; font-size: .97rem; }
+.score-badge {
+  display: inline-block; background: var(--md-primary); color: var(--md-on-primary);
+  font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.5rem;
+  padding: 12px 32px; border-radius: 50px; margin: 16px 0 8px;
+  box-shadow: 0 4px 20px rgba(24,119,242,.45);
+}
+.okbtn {
+  margin-top: 24px; min-width: 200px;
+  background: var(--md-primary); color: var(--md-on-primary);
+  border: none; cursor: pointer; padding: 16px 36px;
+  border-radius: 50px; font-family: 'Cinzel', serif;
+  font-weight: 700; font-size: .95rem; letter-spacing: .05em;
+  transition: background .2s, transform .15s;
+  box-shadow: 0 4px 18px rgba(24,119,242,.4);
+}
+.okbtn:hover { background: #1360D4; transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════════════════
+   FOOTER BAR
+══════════════════════════════════════════════════════ */
+.cta-footer-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border: none; cursor: pointer; background: none;
+  color: var(--md-on-surface-var); font-size: .62rem;
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  transition: color .2s; text-decoration: none;
+  padding: 4px 8px;
+}
+.cta-footer-btn i { font-size: 1.5rem; transition: transform .2s; }
+.cta-footer-btn:hover { color: var(--md-primary); }
+.cta-footer-btn:hover i { transform: scale(1.15); }
+.fb-divider { width: 1px; height: 32px; background: var(--md-outline-var); }
+
+/* ══════════════════════════════════════════════════════
+   MD3 CHIP
+══════════════════════════════════════════════════════ */
+.md3-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--md-primary-container); color: var(--md-primary);
+  border: 1px solid var(--md-primary); border-radius: 50px;
+  font-size: .78rem; font-weight: 700; padding: 5px 12px;
+  margin: 4px;
+}
+
+/* ══════════════════════════════════════════════════════
+   SNACKBAR (MD3)
+══════════════════════════════════════════════════════ */
+#snackbar {
+  position: fixed; bottom: calc(var(--ftr-h) + 16px); left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #1E2D44; color: #fff;
+  padding: 14px 24px; border-radius: var(--radius-m);
+  font-size: .9rem; font-weight: 600; z-index: 9999;
+  box-shadow: var(--el3); max-width: 90vw; text-align: center;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  opacity: 0; pointer-events: none;
+}
+#snackbar.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+
+/* ══════════════════════════════════════════════════════
+   OFFLINE BANNER
+══════════════════════════════════════════════════════ */
+#offline-banner {
+  display: none; position: fixed; top: var(--hdr-h); left: 0; right: 0;
+  background: var(--md-error); color: #fff; text-align: center;
+  padding: 8px 16px; font-weight: 700; font-size: .88rem; z-index: 800;
+}
+#offline-banner.show { display: block; }
+
+/* ══════════════════════════════════════════════════════
+   LOADING OVERLAY
+══════════════════════════════════════════════════════ */
+#app-loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--md-primary);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  transition: opacity .5s;
+}
+#app-loader.done { opacity: 0; pointer-events: none; }
+.loader-logo {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.5);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 2.5rem;
+}
+.loader-title { font-family: 'Cinzel', serif; color: #fff; font-size: 1.4rem; font-weight: 900; letter-spacing: .08em; }
+.loader-ring {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.25);
+  border-top-color: #fff;
+  animation: spn .8s linear infinite;
+}
+
+/* ══════════════════════════════════════════════════════
+   MISC UTILS
+══════════════════════════════════════════════════════ */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<!-- APP LOADER -->
+<div id="app-loader">
+  <div class="loader-logo"><i class="ph ph-cross"></i></div>
+  <div class="loader-title">COC Training Portal</div>
+  <div class="loader-ring"></div>
+</div>
+
+<!-- OFFLINE BANNER -->
+<div id="offline-banner"><i class="ph ph-wifi-slash"></i> You are offline — some features may be unavailable</div>
+
+<!-- SNACKBAR -->
+<div id="snackbar" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════
+     FIXED HEADER
+══════════════════════════════════════════════════ -->
+<header id="hdr" role="banner">
+  <div id="hdr-logo" aria-label="COC Logo">
+    <!-- REPLACE: <img src="logo.png" alt="Chris Online Community"> -->
+    <span class="logo-placeholder">COC<br>LOGO</span>
+  </div>
+  <div id="hdr-center">
+    <div id="hdr-title">Training Portal</div>
+    <div id="hdr-subtitle">Chris Online Community</div>
+  </div>
+  <div id="hdr-actions">
+    <button class="hdr-icon-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle dark mode">
+      <i class="ph ph-moon" id="theme-icon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     SCROLLING CONTENT ZONE
+══════════════════════════════════════════════════ -->
+<main id="content" role="main">
+
+  <!-- ══ HERO SLIDESHOW ══ -->
+  <section id="hero" aria-label="Hero slideshow" role="region">
+    <div class="hero-loading" id="hero-loader"></div>
+    <!-- Slides populated from SLIDES_DATA by JS (simulating spreadsheet data) -->
+    <div id="slides-wrap"></div>
+    <button class="hero-arrow" id="h-prev" aria-label="Previous slide" onclick="heroNav(-1)">
+      <i class="ph ph-caret-left"></i>
+    </button>
+    <button class="hero-arrow" id="h-next" aria-label="Next slide" onclick="heroNav(1)">
+      <i class="ph ph-caret-right"></i>
+    </button>
+    <div id="hdots" role="tablist" aria-label="Slide indicators"></div>
+  </section>
+
+  <!-- ══ INFO CARDS ══ -->
+  <section id="cards" aria-label="Information cards">
+    <div class="icard" onclick="openM('m-about')" role="button" tabindex="0" aria-haspopup="dialog">
+      <i class="ph ph-church" aria-hidden="true"></i><span>About Us</span>
+    </div>
+    <div class="icard" onclick="openM('m-mission')" role="button" tabindex="0" aria-haspopup="dialog">
+      <i class="ph ph-rocket-launch" aria-hidden="true"></i><span>Our Mission</span>
+    </div>
+    <div class="icard" onclick="openM('m-goals')" role="button" tabindex="0" aria-haspopup="dialog">
+      <i class="ph ph-target" aria-hidden="true"></i><span>2026 Goals</span>
+    </div>
+    <div class="icard" onclick="openM('m-founder')" role="button" tabindex="0" aria-haspopup="dialog">
+      <i class="ph ph-crown" aria-hidden="true"></i><span>Our Founder</span>
+    </div>
+  </section>
+
+  <!-- ══ WELCOME ══ -->
+  <section id="welcome">
+    <h2>Welcome to the Leaders Training Portal of Chris Online Community</h2>
+    <p>We are thrilled to have you here — a chosen vessel, set apart for the purposes of God. This portal equips you with the teachings, tools, and community you need to lead with excellence and serve with unwavering purpose. Every session is prayerfully designed to draw out the very best in you as a servant-leader in the body of Christ.</p>
+  </section>
+
+  <!-- ══ ATTENDANCE BUTTON ══ -->
+  <div id="attend-wrap">
+    <button id="attend-btn" onclick="openM('m-attend')" aria-haspopup="dialog">
+      <i class="ph ph-check-square-offset" aria-hidden="true"></i> Mark Your Attendance
+    </button>
+  </div>
+
+  <!-- ══ PWA INSTALL + SHARE ROW ══ -->
+  <div id="pwa-row" style="display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 10px; width: 95%; margin: 0 auto; padding-top: 24px;">
+  <button class="pwa-btn" id="install-btn" onclick="installApp()" style="flex: 1; justify-content: center; white-space: nowrap; padding: 12px 8px;">
+    <i class="ph ph-device-mobile"></i> Install App
+  </button>
+  <button class="pwa-btn" onclick="shareApp()" style="flex: 1; justify-content: center; white-space: nowrap; padding: 12px 8px;">
+    <i class="ph ph-share-network"></i> Share App
+  </button>
+</div>
+  
+  <!-- ══ QUIZ SECTION ══ -->
+  <section id="quiz-sec" aria-label="Training quiz">
+    <div id="quiz-timer">
+      <i class="ph ph-hourglass-high"></i>
+      <span id="ttext">30:00</span>
+      <span style="font-size:.82rem;font-weight:600;margin-left:5px">remaining (initial attempt window)</span>
+    </div>
+
+    <!-- Core Teaching -->
+    <div class="scard">
+      <div class="scard-h"><i class="ph ph-book-open-text"></i> Core Teaching — Day 1</div>
+      <div class="md3-chip"><i class="ph ph-bible"></i> 2 Timothy 2:2 (KJV)</div>
+      <div class="scripture" style="margin-top:14px">
+        "And the things that thou hast heard of me among many witnesses, the same commit thou to faithful men, who shall be able to teach others also."
+      </div>
+      <p style="line-height:1.8;color:var(--md-on-surface-var)">
+        Dear Administrators — the word <strong style="color:var(--md-on-surface)">"discipline"</strong> often conjures images of strictness. But for the Christian leader, biblical discipline means <em>discipleship</em>: a faithful, consistent stewardship of every soul God has placed in your care.
+        <br><br>
+        It is the discipline of Christ, who left the ninety-nine to seek the <em>one</em>. This discipline flows not from personal strength, but from <strong style="color:var(--md-on-surface)">the love of God poured into our hearts by the Holy Spirit</strong>. As you exercise this godly discipline, you are not merely managing a group — you are building up the body of Christ and strengthening the fellowship for eternity.
+      </p>
+      <ul style="list-style:none;padding:0;margin-top:16px">
+        <li style="padding:10px 0 10px 36px;position:relative;border-bottom:1px solid var(--md-outline-var);color:var(--md-on-surface-var)"><span style="position:absolute;left:0;color:var(--md-primary);font-size:1.1rem">✦</span><strong style="color:var(--md-on-surface)">Intentional Outreach:</strong> A simple, private message: "We missed you…"</li>
+        <li style="padding:10px 0 10px 36px;position:relative;border-bottom:1px solid var(--md-outline-var);color:var(--md-on-surface-var)"><span style="position:absolute;left:0;color:var(--md-primary);font-size:1.1rem">✦</span><strong style="color:var(--md-on-surface)">Persistent Patience:</strong> Understanding that spiritual growth is a journey, not a destination.</li>
+        <li style="padding:10px 0 10px 36px;position:relative;color:var(--md-on-surface-var)"><span style="position:absolute;left:0;color:var(--md-primary);font-size:1.1rem">✦</span><strong style="color:var(--md-on-surface)">Unconditional Welcome:</strong> Ensuring every member who returns is met with warmth and belonging.</li>
+      </ul>
+      <div class="rbox">
+        <strong>🔎 Reflection:</strong>
+        <p>Is my leadership discipline perceived as a rigid set of rules — or as a reliable, loving commitment to the spiritual well-being of every member under my care?</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="scard">
+      <div class="scard-h"><i class="ph ph-clipboard-text"></i> Comprehension Check — 10 Questions</div>
+      <p style="color:var(--md-on-surface-var);margin-bottom:20px">Select one answer per question based on today's teaching. All questions must be answered before submission.</p>
+      <div id="qwrap"></div>
+    </div>
+
+    <!-- Reflections -->
+    <div class="scard">
+      <div class="scard-h"><i class="ph ph-chat-circle-dots"></i> Reflection Questions</div>
+      <p style="color:var(--md-on-surface-var);margin-bottom:18px">These three questions are important. Your responses help us understand your depth of engagement and vision for our ministry. Please be thoughtful.</p>
+      <div class="rblk">
+        <label>1. What is your understanding about the online community of Rev. Chris, PhD?</label>
+        <textarea id="r1" placeholder="Share your thoughts and understanding…" aria-required="true"></textarea>
+      </div>
+      <div class="rblk">
+        <label>2. Do you see this vision going to nations, attracting men and women around the world?</label>
+        <textarea id="r2" placeholder="Share your vision and perspective…" aria-required="true"></textarea>
+      </div>
+      <div class="rblk">
+        <label>3. What is one thing you would advise this community to do more?</label>
+        <textarea id="r3" placeholder="Your advice and counsel matters greatly…" aria-required="true"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="scard" style="text-align:center">
+      <div class="scard-h" style="justify-content:center"><i class="ph ph-paper-plane-tilt"></i> Submit Your Training</div>
+      <p style="color:var(--md-on-surface-var);margin-bottom:20px">Ensure all 10 quiz questions and 3 reflection questions are complete before submitting.</p>
+      <button class="sbtn" id="qsubmit-btn" onclick="handleQuizSubmit(event)">
+        <i class="ph ph-arrow-clockwise spin" id="qspin" aria-hidden="true"></i>
+        <span id="qbtn-txt">Submit Training &amp; Record Participation</span>
+      </button>
+      <p style="font-size:.82rem;color:var(--md-on-surface-var);margin-top:14px">
+        <i class="ph ph-lock-simple"></i> Your participation is securely recorded in the Admin Training Log. Thank you, faithful servant.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ CTA BUTTONS ROW ══ -->
+  <section id="cta-row" aria-label="Contact us">
+    <a href="mailto:info@chrisonlinecommunity.org" class="cta-icon-btn cta-email" aria-label="Send Email" title="Email Us">
+      <i class="ph ph-envelope" aria-hidden="true"></i>
+    </a>
+    <a href="tel:+1234567890" class="cta-icon-btn cta-phone" aria-label="Call Us" title="Call Us">
+      <i class="ph ph-phone" aria-hidden="true"></i>
+    </a>
+    <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="cta-icon-btn cta-wa" aria-label="WhatsApp" title="Message on WhatsApp">
+      <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+    </a>
+    <a href="https://facebook.com/chrisonlinecommunity" target="_blank" rel="noopener" class="cta-icon-btn cta-fb" aria-label="Facebook" title="Find us on Facebook">
+      <i class="ph ph-facebook-logo" aria-hidden="true"></i>
+    </a>
+  </section>
+
+</main><!-- end #content -->
+
+<!-- ══════════════════════════════════════════════════
+     FIXED FOOTER
+══════════════════════════════════════════════════ -->
+<footer id="footer-bar" role="contentinfo">
+  <a href="mailto:info@chrisonlinecommunity.org" class="cta-footer-btn" aria-label="Email">
+    <i class="ph ph-envelope"></i> Email
+  </a>
+  <div class="fb-divider"></div>
+  <a href="tel:+1234567890" class="cta-footer-btn" aria-label="Call">
+    <i class="ph ph-phone"></i> Call
+  </a>
+  <div class="fb-divider"></div>
+  <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="cta-footer-btn" aria-label="WhatsApp">
+    <i class="ph ph-whatsapp-logo"></i> WhatsApp
+  </a>
+  <div class="fb-divider"></div>
+  <a href="https://facebook.com" target="_blank" rel="noopener" class="cta-footer-btn" aria-label="Facebook">
+    <i class="ph ph-facebook-logo"></i> Facebook
+  </a>
+</footer>
+
+<!-- ══════════════════════════════════════════════════
+     FULL-SCREEN MODALS
+══════════════════════════════════════════════════ -->
+
+<!-- ABOUT US -->
+<div class="mover" id="m-about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="mhdr">
+    <i class="ph ph-church modal-icon" aria-hidden="true"></i>
+    <h2 id="about-title">About Us</h2>
+    <button class="mcls" onclick="closeM('m-about')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="highlight-card"><p>✦ Spirit-Led · Kingdom-Focused · Globally Minded</p></div>
+    <p>The Chris Online Community is a Spirit-led digital ministry raised up by God for this generation — dedicated to raising transformational leaders who will shake nations for the Kingdom of Christ. We are not a social club; we are a covenant community, bound together by purpose, prayer, and the power of the Holy Spirit.</p>
+    <p>We believe that every administrator in this community carries a divine mandate: to serve faithfully, lead with unshakeable integrity, and disciple others toward a deeper walk with God. We are stewards of souls, not managers of groups.</p>
+    <button class="read-more-btn" onclick="toggleReadMore(this)">
+      <i class="ph ph-caret-down"></i> Read More
+    </button>
+    <div class="read-more-content">
+      <div class="section-divider"></div>
+      <p>Our training programs are not designed to produce professionals — they are designed to produce <strong>faithful men and women</strong>, like Timothy, who will commit what they have learned to others who are also faithful, and who will be able to teach others also (2 Tim 2:2).</p>
+      <p>We are built on three pillars: <strong>Scripture</strong> as our foundation, <strong>Discipleship</strong> as our method, and <strong>Global Evangelism</strong> as our mandate. Every lesson, every quiz, every training session is an investment in the eternal — not the temporal.</p>
+      <p>We may be few today, but we serve a God who multiplies. The widow's oil did not run dry. The five loaves became a feast. We press forward, anchored in faith, trusting that the harvest is coming.</p>
+      <div class="highlight-card">
+        <p>"Write the vision, and make it plain upon tables, that he may run that readeth it." — Habakkuk 2:2 (KJV)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div class="mover" id="m-mission" role="dialog" aria-modal="true" aria-labelledby="mission-title">
+  <div class="mhdr">
+    <i class="ph ph-rocket-launch modal-icon"></i>
+    <h2 id="mission-title">Our Mission</h2>
+    <button class="mcls" onclick="closeM('m-mission')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="highlight-card"><p>🌟 To raise 100 administrators — men of valour and women of distinction</p></div>
+    <p>— who walk in wisdom, lead with discipline, embody excellence, and serve with purpose. Through their leadership, we aim to nurture <strong>1,000 followers in faith</strong> and expand the reach of global evangelism across every nation under heaven.</p>
+    <p>Though we have not yet attained this number, we press forward with unwavering commitment and faith, anchored in the truth of Scripture. The race is not given to the swift, nor the battle to the strong — but to those who endure.</p>
+    <button class="read-more-btn" onclick="toggleReadMore(this)">
+      <i class="ph ph-caret-down"></i> Read More About Our Mission
+    </button>
+    <div class="read-more-content">
+      <div class="section-divider"></div>
+      <p>Our mission is theological before it is tactical. We believe the Great Commission (Matthew 28:18-20) is not an option for the church — it is our irreducible mandate. Making disciples of all nations begins with making disciples in your own circle.</p>
+      <ul>
+        <li>Training servant-leaders who replicate themselves in others</li>
+        <li>Building digital communities anchored in biblical truth</li>
+        <li>Equipping administrators to pastor their online spaces with grace and authority</li>
+        <li>Expanding the reach of the gospel through consistent, disciplined online ministry</li>
+        <li>Raising a generation that values faithfulness over fame</li>
+      </ul>
+      <div class="highlight-card">
+        <p>"Go ye therefore, and teach all nations…" — Matthew 28:19 (KJV)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2026 GOALS -->
+<div class="mover" id="m-goals" role="dialog" aria-modal="true" aria-labelledby="goals-title">
+  <div class="mhdr">
+    <i class="ph ph-target modal-icon"></i>
+    <h2 id="goals-title">Our 2026 Goals</h2>
+    <button class="mcls" onclick="closeM('m-goals')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="highlight-card"><p>🏆 Faith Goals for the Year of the Lord 2026</p></div>
+    <p>These are not mere institutional targets — they are <strong>faith declarations</strong>, written plainly so that he who reads may run with them (Hab 2:2). We commit these goals to the Lord, trusting Him to bring the increase.</p>
+    <ul>
+      <li>Complete the full 4-day Capacity Building Training for all administrators — with full participation and 100% quiz completion</li>
+      <li>Onboard and develop at least <strong>20 new leaders</strong> into active, accountable ministry roles within the community</li>
+      <li>Launch strategic evangelism campaigns in a minimum of <strong>3 nations</strong>, leveraging digital platforms and personal networks</li>
+      <li>Grow our active, discipled community membership to a minimum of <strong>500 engaged members</strong></li>
+      <li>Establish a structured mentorship pipeline linking every admin to at least two disciples they are personally developing</li>
+      <li>Build a kingdom of <strong>1,000+ souls</strong> founded on spiritual influence, leadership development, and global outreach</li>
+      <li>Produce and release at least 4 original teaching resources for ongoing community education and spiritual development</li>
+    </ul>
+    <button class="read-more-btn" onclick="toggleReadMore(this)">
+      <i class="ph ph-caret-down"></i> Read Our 2026 Strategy
+    </button>
+    <div class="read-more-content">
+      <div class="section-divider"></div>
+      <p>Every goal above is undergirded by three strategic pillars: <strong>Prayer</strong> (monthly corporate intercession), <strong>Training</strong> (quarterly capacity-building sessions), and <strong>Accountability</strong> (bi-monthly admin check-ins).</p>
+      <p>We do not measure success by noise or numbers alone — we measure it by transformation. One soul genuinely discipled and deployed is worth more than a thousand spectators. This is the Chris Online Community standard.</p>
+      <div class="highlight-card">
+        <p>"Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ." — Philippians 1:6 (KJV)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="mover" id="m-founder" role="dialog" aria-modal="true" aria-labelledby="founder-title">
+  <div class="mhdr">
+    <i class="ph ph-crown modal-icon"></i>
+    <h2 id="founder-title">Our Founder</h2>
+    <button class="mcls" onclick="closeM('m-founder')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="founder-card">
+      <div class="founder-banner"></div>
+      <div class="founder-body">
+        <div class="founder-pic">
+          <!-- REPLACE: <img src="founder.jpg" alt="Rev. Chris PhD"> -->
+          <i class="ph ph-user" aria-hidden="true"></i>
+        </div>
+        <div class="founder-name">Rev. Chris, PhD</div>
+        <span class="founder-badge">Founder &amp; Lead Pastor</span>
+        <p style="text-align:center;color:var(--md-on-surface-var);font-size:.95rem;line-height:1.75">
+          <strong style="color:var(--md-on-surface)">Role:</strong> Visionary leader, ordained pastor, doctoral scholar, and digital ministry pioneer. Rev. Chris is the founder and senior leader of the Chris Online Community — a Spirit-breathed digital ministry called to raise transformational servant-leaders for this generation.
+        </p>
+        <a href="#" class="portfolio-link" target="_blank" rel="noopener">
+          <i class="ph ph-globe" aria-hidden="true"></i> Visit Portfolio Website
+        </a>
+      </div>
+    </div>
+    <button class="read-more-btn" onclick="toggleReadMore(this)">
+      <i class="ph ph-caret-down"></i> Read Full Bio
+    </button>
+    <div class="read-more-content">
+      <div class="section-divider"></div>
+      <p>With a doctoral background anchored in ministry and theology, and a heart ablaze for global evangelism, Rev. Chris has consecrated his life to one supreme calling: raising servant-leaders who multiply the gospel across borders, cultures, and generations.</p>
+      <p>His leadership philosophy is rooted in 2 Timothy 2:2 — the conviction that the most powerful investment a leader can make is not in platforms or programmes, but in <strong>faithful people</strong> who will carry the torch forward.</p>
+      <p>Under his vision and spiritual covering, the Chris Online Community has grown from a simple digital space into a structured, Spirit-led training ground for the administrators and leaders God is raising for the harvest.</p>
+      <div class="highlight-card">
+        <p>"The things you have heard from me… commit to faithful men who will be able to teach others also." — 2 Timothy 2:2</p>
+      </div>
+      <p>Rev. Chris believes this community is not an accident — it is a divine assignment. Every member, every admin, every training session is part of a larger story that God is writing for His glory.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ATTENDANCE FORM -->
+<div class="mover" id="m-attend" role="dialog" aria-modal="true" aria-labelledby="attend-title">
+  <div class="mhdr">
+    <i class="ph ph-check-square-offset modal-icon"></i>
+    <h2 id="attend-title">Mark Your Attendance</h2>
+    <button class="mcls" onclick="closeM('m-attend')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="highlight-card" style="margin-bottom:22px">
+      <p>📋 Day 1: The Foundation — Discipline in Christian Leadership</p>
+    </div>
+    <p style="margin-bottom:22px">Enter your details below to officially record your presence for today's Capacity Building Training session. Your record will be saved to the Admin Training Log.</p>
+    <form id="aform" onsubmit="handleAttendance(event)" novalidate>
+      <!-- Honeypot — hidden from legitimate users -->
+      <div class="visually-hidden" aria-hidden="true">
+        <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="afield">
+        <label for="aname">Full Name <span aria-hidden="true" style="color:var(--md-error)">*</span></label>
+        <input type="text" id="aname" placeholder="Enter your full name" required autocomplete="name" aria-required="true">
+      </div>
+      <div class="afield">
+        <label for="awa">WhatsApp Number <span aria-hidden="true" style="color:var(--md-error)">*</span></label>
+        <input type="tel" id="awa" placeholder="e.g. +2348012345678" required autocomplete="tel" aria-required="true">
+      </div>
+      <button type="submit" class="sbtn" id="abtn" style="margin-top:8px">
+        <i class="ph ph-arrow-clockwise spin" id="aspin" aria-hidden="true"></i>
+        <span id="abtn-txt">Submit Attendance</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div class="mover" id="fbkm" role="dialog" aria-modal="true" aria-live="assertive">
+  <div class="mhdr">
+    <i class="ph ph-seal-check modal-icon"></i>
+    <h2 id="fb-modal-title">Notification</h2>
+    <button class="mcls" onclick="closeM('fbkm')" aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mbody">
+    <div class="ficon" id="ficon">✅</div>
+    <div class="ftitle" id="ftitle">Success!</div>
+    <p class="fmsg" id="fmsg"></p>
+    <div id="fscore" style="display:none"></div>
+    <button class="okbtn" id="fokbtn">Got It! <i class="ph ph-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+// ══════════════════════════════════════════════════════════════
+//  ★  CONFIGURATION — PASTE YOUR GAS WEB APP URL BELOW  ★
+// ══════════════════════════════════════════════════════════════
+const GAS_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+// e.g. "https://script.google.com/macros/s/AKfycbxxx.../exec"
+//
+//  CONTACT DETAILS — update these:
+const CONTACT = {
+  email: "info@chrisonlinecommunity.org",
+  phone: "+1234567890",
+  whatsapp: "+1234567890",
+  facebook: "https://facebook.com/chrisonlinecommunity"
+};
+
+const APP_VERSION = "2.0.0";
+
+// ══════════════════════════════════════════════════════════════
+//  SLIDE DATA — mirrors the HERO sheet in the spreadsheet
+//  GAS will serve this from the spreadsheet at runtime.
+//  For GitHub Pages (static), we use this JS array as the
+//  data source. To use live spreadsheet data, enable the
+//  fetchHeroSlides() function below and set HERO_DATA_URL.
+// ══════════════════════════════════════════════════════════════
+const SLIDES_DATA = [
+  { emoji:"✝️",  title:"Welcome to the Leaders Training Portal",         sub:"Raising administrators who walk in wisdom, lead with discipline, and serve with purpose.",                          bg:"linear-gradient(135deg,#060f1e 0%,#1877F2 100%)", color:"#fff", duration:5000, tag:"COC 2026" },
+  { emoji:"📖",  title:"Day 1: Discipline in Christian Leadership",       sub:"\"Commit thou to faithful men, who shall be able to teach others also.\" — 2 Timothy 2:2 (KJV)",                    bg:"linear-gradient(135deg,#060f1e 0%,#0369a1 100%)", color:"#fff", duration:5000, tag:"Core Teaching" },
+  { emoji:"🌍",  title:"Our Vision: 100 Leaders · 1,000 Souls",           sub:"Building a kingdom of spiritual influence, leadership development, and global outreach across every nation.",        bg:"linear-gradient(135deg,#0a0a2e 0%,#7C3AED 100%)", color:"#fff", duration:5000, tag:"Kingdom Vision" },
+  { emoji:"🏆",  title:"Capacity Building Training 2026",                  sub:"Four transformational sessions designed to sharpen leadership, deepen faith, and multiply your ministry.",          bg:"linear-gradient(135deg,#032012 0%,#15803D 100%)", color:"#fff", duration:5000, tag:"Training" },
+  { emoji:"🔥",  title:"Faithful Men & Women of Distinction",              sub:"You are not managing a group — you are building the body of Christ. That is your divine assignment.",              bg:"linear-gradient(135deg,#1a0a00 0%,#C2410C 100%)", color:"#fff", duration:5000, tag:"Identity" },
+  { emoji:"🙏",  title:"Rooted in Prayer, Led by the Spirit",              sub:"Every act of leadership begins on your knees. Disciplined prayer produces disciplined people.",                    bg:"linear-gradient(135deg,#060f1e 0%,#4338CA 100%)", color:"#fff", duration:5000, tag:"Foundation" },
+  { emoji:"✨",  title:"The Bedrock of Trust & Fellowship",                sub:"Disciplined faithfulness from leaders is what builds unshakeable trust and strong community fellowship.",           bg:"linear-gradient(135deg,#000d1a 0%,#0EA5E9 100%)", color:"#fff", duration:5000, tag:"Fellowship" },
+  { emoji:"🌱",  title:"Leave the Ninety-Nine for the One",                sub:"True leadership pursues the uncommitted with patience, warmth, and the relentless love of Christ.",                bg:"linear-gradient(135deg,#001a08 0%,#166534 100%)", color:"#fff", duration:5000, tag:"Pastoral Care" },
+  { emoji:"⚡",  title:"Multiplying Ministry Through Faithful Replication", sub:"The chain of 2 Timothy 2:2: Paul → Timothy → Faithful Men → Others. You are a link in this chain.",             bg:"linear-gradient(135deg,#0d0a00 0%,#B45309 100%)", color:"#fff", duration:5000, tag:"Discipleship" },
+  { emoji:"🕊️", title:"To the Glory of God Alone",                        sub:"Everything we build, every admin we train, every soul we reach — all for the glory of our Lord and Savior.",     bg:"linear-gradient(135deg,#060f1e 0%,#1877F2 100%)", color:"#fff", duration:5000, tag:"Purpose" },
+];
+
+// ══════════════════════════════════════════════════════════════
+//  QUIZ DATA
+// ══════════════════════════════════════════════════════════════
+const QUIZ = [
+  {q:"1. According to the teaching, what is the fundamental meaning of biblical discipline for a Christian leader?", opts:["Strict enforcement of group rules","Discipleship and faithful stewardship","Personal Bible study and fasting","Correcting others when they are wrong"], ans:"B"},
+  {q:"2. In 2 Timothy 2:2, what is the key characteristic of the people to whom Timothy should commit the teachings?", opts:["They are intellectually smart.","They are popular and influential.","They are faithful.","They are wealthy and can support the ministry."], ans:"C"},
+  {q:"3. The teaching compares the disciplined work of carrying uncommitted members along to:", opts:["A manager meeting their quarterly targets.","A teacher grading a set of papers.","A shepherd leaving the ninety-nine to seek the one lost sheep.","A coach benching a player who isn't performing."], ans:"C"},
+  {q:"4. What is identified as the 'bedrock of trust and strong fellowship'?", opts:["Having a large number of members","Frequent and entertaining posts","Disciplined faithfulness from leaders","A long and detailed set of group guidelines"], ans:"C"},
+  {q:"5. Which of the following is NOT suggested as a practical way to carry uncommitted members along?", opts:["Sending them a private message to check in.","Being patient with their pace of spiritual growth.","Giving them a special title to make them feel important.","Ensuring they are met with warmth whenever they engage."], ans:"C"},
+  {q:"6. The inner strength for godly discipline is primarily rooted in:", opts:["A leader's strong personality.","The love of God poured into our hearts by the Holy Spirit.","Extensive leadership training and experience.","The fear of the group becoming chaotic."], ans:"B"},
+  {q:"7. The chain of discipleship in 2 Timothy 2:2 shows that leadership is primarily about:", opts:["Holding authority over others.","Multiplying ministry through faithful replication.","Creating original theological content.","Building a personal platform."], ans:"B"},
+  {q:"8. According to the reflection question, how should your leadership discipline be perceived?", opts:["As a necessary burden for the leader.","As a rigid set of rules to be followed.","As a reliable and loving commitment to others' well-being.","As a demonstration of the leader's superior spirituality."], ans:"C"},
+  {q:"9. The 'Key Question' for the day focused on how to be consistent while carrying uncommitted members along in what?", opts:["In strategy","In love","In doctrine","In activity"], ans:"B"},
+  {q:"10. The ultimate goal of this disciplined leadership, as stated in the teaching, is:", opts:["To have a perfectly organized and quiet group.","To build up the body of Christ and strengthen the fellowship.","To ensure the head admin is pleased with your performance.","To quickly identify and remove problematic members."], ans:"B"},
+];
+
+// ══════════════════════════════════════════════════════════════
+//  PWA — MANIFEST (dynamically injected)
+// ══════════════════════════════════════════════════════════════
+(function injectManifest() {
+  const manifest = {
+    name: "COC Leaders Training Portal",
+    short_name: "COC Portal",
+    description: "Capacity Building Training for Chris Online Community Leaders & Administrators",
+    start_url: window.location.href,
+    display: "standalone",
+    orientation: "portrait-primary",
+    theme_color: "#1877F2",
+    background_color: "#1877F2",
+    lang: "en",
+    scope: window.location.pathname,
+    categories: ["education", "lifestyle"],
+    icons: [
+      { src: "http://www.w3.org/192x192/1877F2/FFFFFF?text=COC", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: "http://www.w3.org/512x512/1877F2/FFFFFF?text=COC", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ],
+    shortcuts: [
+      { name: "Mark Attendance", url: window.location.href + "?action=attend", description: "Mark your training attendance" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const url  = URL.createObjectURL(blob);
+  const link = document.createElement("link");
+  link.rel   = "manifest";
+  link.href  = url;
+  document.head.appendChild(link);
+
+  // Apple touch icon
+  const apple = document.createElement("link");
+  apple.rel   = "apple-touch-icon";
+  apple.href  = "http://www.w3.org/192x192/1877F2/FFFFFF?text=COC";
+  document.head.appendChild(apple);
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  PWA — SERVICE WORKER (dynamically generated & registered)
+// ══════════════════════════════════════════════════════════════
+(function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+
+  const SW_CODE = `
+const CACHE = "coc-portal-v${APP_VERSION}";
+const PRECACHE = [
+  "./",
+  "./index.html"
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  // Network-first for GAS calls; cache-first for everything else
+  if (e.request.url.includes("script.google.com")) {
+    e.respondWith(fetch(e.request).catch(() => new Response("", { status: 503 })));
+    return;
+  }
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(res => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      });
+    })
+  );
+});
+
+self.addEventListener("message", e => {
+  if (e.data === "skipWaiting") self.skipWaiting();
+});
+  `.trim();
+
+  const blob = new Blob([SW_CODE], { type: "text/javascript" });
+  const swURL = URL.createObjectURL(blob);
+
+  navigator.serviceWorker.register(swURL, { scope: "./" })
+    .then(reg => {
+      console.log("✅ COC Service Worker registered:", reg.scope);
+      reg.addEventListener("updatefound", () => {
+        const newSW = reg.installing;
+        newSW.addEventListener("statechange", () => {
+          if (newSW.state === "installed" && navigator.serviceWorker.controller) {
+            showSnackbar("App updated! Refresh for the latest version.");
+          }
+        });
+      });
+    })
+    .catch(err => console.warn("SW registration failed:", err));
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  PWA — INSTALL PROMPT
+// ══════════════════════════════════════════════════════════════
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.style.display = "inline-flex";
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.style.display = "none";
+  showSnackbar("🎉 COC Training Portal installed successfully!");
+});
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;});
+async function installApp(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+}
+function shareApp() {
+  const shareData = {
+    title: "COC Leaders Training Portal",
+    text: "Join the Chris Online Community Leaders Training Portal — Capacity Building 2026! Raising faithful men and women for Kingdom impact.",
+    url: window.location.href
+  };
+  if (navigator.share) {
+    navigator.share(shareData).catch(() => copyToClipboard(window.location.href));
+  } else {
+    copyToClipboard(window.location.href);
+  }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text)
+    .then(() => showSnackbar("🔗 Link copied! Share it with your team."))
+    .catch(() => showSnackbar("📋 Copy this link: " + text));
+}
+// ══════════════════════════════════════════════════════════════
+//  INDEXEDDB — Persistent user store
+// ══════════════════════════════════════════════════════════════
+let DB = null;
+const DB_NAME = "coc_portal";
+const DB_VER  = 1;
+
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("users")) {
+        db.createObjectStore("users", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("state")) {
+        db.createObjectStore("state", { keyPath: "key" });
+      }
+    };
+    req.onsuccess = e => { DB = e.target.result; resolve(DB); };
+    req.onerror   = e => reject(e.target.error);
+  });
+}
+
+function dbPut(store, value) {
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve();
+    const tx = DB.transaction(store, "readwrite");
+    tx.objectStore(store).put(value);
+    tx.oncomplete = resolve;
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+function dbGet(store, key) {
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve(null);
+    const tx = DB.transaction(store, "readonly");
+    const req = tx.objectStore(store).get(key);
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror   = e => reject(e.target.error);
+  });
+}
+
+async function saveUserToDB(name, wa) {
+  await dbPut("users", { id: "current", name, wa, savedAt: Date.now() });
+}
+
+async function loadUserFromDB() {
+  const u = await dbGet("users", "current");
+  if (u && u.name && u.wa) { currentUser = { name: u.name, wa: u.wa }; }
+}
+
+async function saveStateToDB(key, value) {
+  await dbPut("state", { key, value, savedAt: Date.now() });
+}
+
+async function loadStateFromDB(key) {
+  const s = await dbGet("state", key);
+  return s ? s.value : null;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute("data-theme") === "dark";
+  const next = isDark ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("theme-icon").className = isDark ? "ph ph-moon" : "ph ph-sun";
+  document.getElementById("theme-color-meta").content = isDark ? "#1877F2" : "#0B1120";
+  localStorage.setItem("_coc_theme", next);
+  saveStateToDB("theme", next);
+}
+(function applyTheme() {
+  const t = localStorage.getItem("_coc_theme") || "light";
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("theme-icon").className = t === "dark" ? "ph ph-sun" : "ph ph-moon";
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  SNACKBAR
+// ══════════════════════════════════════════════════════════════
+let _snackT;
+function showSnackbar(msg, duration = 3500) {
+  const sb = document.getElementById("snackbar");
+  sb.textContent = msg; sb.classList.add("show");
+  clearTimeout(_snackT);
+  _snackT = setTimeout(() => sb.classList.remove("show"), duration);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  OFFLINE DETECTION
+// ══════════════════════════════════════════════════════════════
+function updateOnlineStatus() {
+  const banner = document.getElementById("offline-banner");
+  if (!navigator.onLine) { banner.classList.add("show"); showSnackbar("⚠️ You are offline"); }
+  else { banner.classList.remove("show"); }
+}
+window.addEventListener("online",  updateOnlineStatus);
+window.addEventListener("offline", updateOnlineStatus);
+
+// ══════════════════════════════════════════════════════════════
+//  HERO SLIDESHOW — Pure translateX, zero fade
+// ══════════════════════════════════════════════════════════════
+let _heroIdx = 0;
+let _heroTimer = null;
+let _heroDir = 1; // 1=forward, -1=back
+
+function buildHero(slides) {
+  const wrap = document.getElementById("slides-wrap");
+  const dotsContainer = document.getElementById("hdots");
+  wrap.innerHTML = ""; dotsContainer.innerHTML = "";
+
+  slides.forEach((s, i) => {
+    const div = document.createElement("div");
+    div.className = "hslide" + (i === 0 ? " active" : "");
+    div.style.background = s.bg;
+    div.setAttribute("aria-hidden", i !== 0);
+    div.innerHTML = `
+      <div class="slide-emoji" aria-hidden="true">${s.emoji}</div>
+      <div class="slide-title">${s.title}</div>
+      <div class="slide-sub">${s.sub}</div>
+      ${s.tag ? `<span class="slide-tag">${s.tag}</span>` : ""}
+    `;
+    wrap.appendChild(div);
+
+    const dot = document.createElement("button");
+    dot.className = "hdot" + (i === 0 ? " on" : "");
+    dot.setAttribute("role", "tab");
+    dot.setAttribute("aria-label", `Slide ${i + 1}: ${s.title}`);
+    dot.setAttribute("aria-selected", i === 0);
+    dot.onclick = () => heroGo(i, i > _heroIdx ? 1 : -1);
+    dotsContainer.appendChild(dot);
+  });
+
+  // Remove loader
+  const loader = document.getElementById("hero-loader");
+  if (loader) loader.style.display = "none";
+
+  heroStartAuto(slides);
+}
+
+function heroGo(n, dir) {
+  const slides = document.querySelectorAll(".hslide");
+  const dots   = document.querySelectorAll(".hdot");
+  if (n === _heroIdx || !slides.length) return;
+
+  const current = slides[_heroIdx];
+  const next    = slides[n];
+
+  // Remove active, add exit in correct direction
+  current.classList.remove("active");
+  current.classList.add(dir >= 0 ? "exit-left" : "exit-right");
+  current.setAttribute("aria-hidden", "true");
+  dots[_heroIdx].classList.remove("on");
+  dots[_heroIdx].setAttribute("aria-selected", "false");
+
+  // New slide comes from the right (dir>0) or left (dir<0)
+  // It starts at translateX(100%) or translateX(-100%) — which is the default
+  // We set the starting position explicitly:
+  next.style.transition = "none";
+  next.style.transform  = dir >= 0 ? "translateX(100%)" : "translateX(-100%)";
+  next.classList.remove("exit-left", "exit-right");
+
+  // Force reflow then animate in
+  void next.offsetWidth;
+  next.style.transition = "";
+  next.style.transform  = "";
+  next.classList.add("active");
+  next.setAttribute("aria-hidden", "false");
+  dots[n].classList.add("on");
+  dots[n].setAttribute("aria-selected", "true");
+
+  // Clean up exit class after animation
+  const prev = _heroIdx;
+  setTimeout(() => {
+    slides[prev].classList.remove("exit-left", "exit-right");
+    slides[prev].style.transition = "";
+    slides[prev].style.transform  = "";
+  }, 520);
+
+  _heroIdx = n;
+}
+
+function heroNav(dir) {
+  clearTimeout(_heroTimer);
+  const slides = document.querySelectorAll(".hslide");
+  const n = (_heroIdx + dir + slides.length) % slides.length;
+  heroGo(n, dir);
+  heroStartAuto(SLIDES_DATA);
+}
+
+function heroStartAuto(slides) {
+  clearTimeout(_heroTimer);
+  const dur = slides[_heroIdx] ? (slides[_heroIdx].duration || 5000) : 5000;
+  _heroTimer = setTimeout(() => {
+    heroGo((_heroIdx + 1) % slides.length, 1);
+    heroStartAuto(slides);
+  }, dur);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  FULL-SCREEN MODALS
+// ══════════════════════════════════════════════════════════════
+function openM(id) {
+  document.getElementById(id).classList.add("open");
+  document.getElementById("content").style.overflow = "hidden";
+}
+function closeM(id) {
+  document.getElementById(id).classList.remove("open");
+  document.getElementById("content").style.overflow = "";
+}
+// Close on back gesture for mobile
+window.addEventListener("popstate", () => {
+  document.querySelectorAll(".mover.open").forEach(m => m.classList.remove("open"));
+  document.getElementById("content").style.overflow = "";
+});
+
+function toggleReadMore(btn) {
+  const content = btn.nextElementSibling;
+  const isVisible = content.classList.toggle("visible");
+  btn.innerHTML = isVisible
+    ? '<i class="ph ph-caret-up"></i> Show Less'
+    : '<i class="ph ph-caret-down"></i> Read More';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  FEEDBACK
+// ══════════════════════════════════════════════════════════════
+function showFeedback(icon, title, msg, score, onOk) {
+  document.getElementById("ficon").textContent  = icon;
+  document.getElementById("ftitle").textContent = title;
+  document.getElementById("fmsg").textContent   = msg;
+  const sb = document.getElementById("fscore");
+  if (score) { sb.innerHTML = `<div class="score-badge">${score}</div>`; sb.style.display = "block"; }
+  else        { sb.style.display = "none"; sb.innerHTML = ""; }
+  const btn = document.getElementById("fokbtn");
+  btn.onclick = () => { closeM("fbkm"); if (onOk) onOk(); };
+  openM("fbkm");
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SECURITY — Device fingerprint
+// ══════════════════════════════════════════════════════════════
+function getDeviceID() {
+  let id = localStorage.getItem("_coc_did");
+  if (!id) {
+    id = "D" + Date.now().toString(36) + Math.random().toString(36).substr(2, 8);
+    localStorage.setItem("_coc_did", id);
+    saveStateToDB("deviceID", id);
+  }
+  return id;
+}
+function getFingerprint() {
+  return {
+    deviceID:   getDeviceID(),
+    browser:    navigator.userAgent.substring(0, 80),
+    platform:   navigator.platform || "",
+    screenRes:  screen.width + "x" + screen.height,
+    language:   navigator.language || "",
+    timezone:   Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    appVersion: APP_VERSION
+  };
+}
+function isBlocked(k) {
+  const ts = localStorage.getItem("_coc_blk_" + k);
+  return ts && (Date.now() - parseInt(ts)) < 86400000;
+}
+function markBlocked(k) {
+  localStorage.setItem("_coc_blk_" + k, Date.now().toString());
+  saveStateToDB("blocked_" + k, Date.now());
+}
+
+// ══════════════════════════════════════════════════════════════
+//  GAS POST — URLSearchParams (no-cors compatible)
+// ══════════════════════════════════════════════════════════════
+function gasPost(payload) {
+  const body = new URLSearchParams();
+  Object.entries(payload).forEach(([k, v]) => body.append(k, String(v)));
+  return fetch(GAS_URL, {
+    method:  "POST",
+    mode:    "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body:    body.toString()
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let currentUser = { name: "", wa: "" };
+
+// ══════════════════════════════════════════════════════════════
+//  ATTENDANCE
+// ══════════════════════════════════════════════════════════════
+function handleAttendance(e) {
+  e.preventDefault();
+  if (document.getElementById("hp").value) return; // honeypot
+
+  if (isBlocked("att")) {
+    const storedName = currentUser.name;
+    closeM("m-attend");
+    showFeedback("⏳", "Already Recorded",
+      `${storedName ? "Welcome back, " + storedName + "! Your" : "Your"} attendance was already recorded today. Proceeding to the training.`,
+      null, revealQuiz);
+    return;
+  }
+
+  const name = document.getElementById("aname").value.trim();
+  const wa   = document.getElementById("awa").value.trim();
+  if (!name || !wa) { showSnackbar("⚠️ Please fill in all required fields."); return; }
+
+  const btn = document.getElementById("abtn");
+  const spin = document.getElementById("aspin");
+  const txt  = document.getElementById("abtn-txt");
+  btn.disabled = true; spin.style.display = "inline-block"; txt.textContent = "Submitting…";
+  addRipple(e, btn);
+
+  gasPost({ action: "attendance", name, wa, ...getFingerprint() })
+    .then(() => {
+      // With no-cors we can't read the response — treat resolved promise as success
+      markBlocked("att");
+      currentUser = { name, wa };
+      saveUserToDB(name, wa);
+      btn.disabled = false; spin.style.display = "none"; txt.textContent = "Submit Attendance";
+      closeM("m-attend");
+      showFeedback("✅", "Attendance Recorded!",
+        `Praise God, ${name}! Your attendance has been recorded for Day 1 of the Capacity Building Training. Scroll down to begin the quiz.`,
+        null, revealQuiz);
+    })
+    .catch(() => {
+      btn.disabled = false; spin.style.display = "none"; txt.textContent = "Submit Attendance";
+      showFeedback("❌", "Network Error", "Could not connect to the server. Please check your internet connection and try again.");
+    });
+}
+
+function revealQuiz() {
+  const sec = document.getElementById("quiz-sec");
+  sec.style.display = "block";
+  setTimeout(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  startTimer();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  BUILD QUIZ
+// ══════════════════════════════════════════════════════════════
+(function buildQuiz() {
+  const wrap = document.getElementById("qwrap");
+  const KEYS = ["A", "B", "C", "D"];
+  QUIZ.forEach((q, qi) => {
+    const blk = document.createElement("div");
+    blk.className = "qblk";
+    blk.setAttribute("role", "group");
+    blk.setAttribute("aria-labelledby", `qlbl${qi}`);
+    let html = `<div class="qtxt" id="qlbl${qi}">${q.q}</div>`;
+    q.opts.forEach((opt, oi) => {
+      const id = `q${qi + 1}_${KEYS[oi]}`;
+      html += `<label class="olbl" for="${id}">
+        <input type="radio" id="${id}" name="q${qi + 1}" value="${KEYS[oi]}" aria-label="${KEYS[oi]}: ${opt}">
+        <span class="okey" aria-hidden="true">${KEYS[oi]})</span>
+        <span class="otxt">${opt}</span>
+      </label>`;
+    });
+    blk.innerHTML = html;
+    wrap.appendChild(blk);
+  });
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  TIMER
+// ══════════════════════════════════════════════════════════════
+let timerInt;
+function startTimer() {
+  clearInterval(timerInt);
+  const box = document.getElementById("quiz-timer");
+  const txt = document.getElementById("ttext");
+  const end = Date.now() + 30 * 60 * 1000;
+  timerInt = setInterval(() => {
+    const rem = end - Date.now();
+    if (rem <= 0) {
+      clearInterval(timerInt);
+      box.className = "done";
+      box.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i><span>30-minute window closed — form still open for submission.</span>';
+      return;
+    }
+    const m = String(Math.floor(rem / 60000)).padStart(2, "0");
+    const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+    txt.textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  QUIZ SUBMIT
+// ══════════════════════════════════════════════════════════════
+function handleQuizSubmit(e) {
+  if (!currentUser.wa) {
+    showFeedback("⚠️", "Attendance Required", "Please mark your attendance first before submitting the quiz. Tap the 'Mark Your Attendance' button above.");
+    return;
+  }
+  if (isBlocked("quiz")) {
+    showFeedback("⏳", "Already Submitted", "Your quiz has already been submitted for today. Thank you, faithful servant! Return after 24 hours for new content.");
+    return;
+  }
+
+  // Collect answers
+  const answers = []; let allDone = true;
+  for (let i = 1; i <= QUIZ.length; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!sel) { allDone = false; break; }
+    answers.push(`Q${i}:${sel.value}`);
+  }
+  if (!allDone) { showFeedback("⚠️", "Incomplete Quiz", "Please answer all 10 questions before submitting. Scroll up to find any unanswered questions."); return; }
+
+  const r1 = document.getElementById("r1").value.trim();
+  const r2 = document.getElementById("r2").value.trim();
+  const r3 = document.getElementById("r3").value.trim();
+  if (!r1 || !r2 || !r3) { showFeedback("⚠️", "Incomplete Reflections", "Please answer all 3 reflection questions. Your insights are valuable to us."); return; }
+
+  // Score
+  const score = answers.reduce((s, a, i) => s + (a.split(":")[1] === QUIZ[i].ans ? 1 : 0), 0);
+
+  const btn  = document.getElementById("qsubmit-btn");
+  const spin = document.getElementById("qspin");
+  const txt  = document.getElementById("qbtn-txt");
+  btn.disabled = true; spin.style.display = "inline-block"; txt.textContent = "Submitting…";
+  addRipple(e, btn);
+
+  gasPost({
+    action: "quiz",
+    name:   currentUser.name,
+    wa:     currentUser.wa,
+    answers: answers.join(", "),
+    score:   `${score}/10`,
+    reflection1: r1.substring(0, 600),
+    reflection2: r2.substring(0, 600),
+    reflection3: r3.substring(0, 600),
+    timestamp: new Date().toISOString(),
+    ...getFingerprint()
+  })
+  .then(() => {
+    markBlocked("quiz");
+    spin.style.display = "none";
+    btn.disabled = true;
+    txt.textContent = "✓ Submitted";
+    showFeedback(
+      "🎉", "Training Recorded!",
+      `Thank you, ${currentUser.name}! Your quiz and reflections have been successfully recorded. God bless your leadership. We wish you great success in your ministry journey!`,
+      `${score}/10`
+    );
+  })
+  .catch(() => {
+    btn.disabled = false; spin.style.display = "none"; txt.textContent = "Submit Training & Record Participation";
+    showFeedback("❌", "Network Error", "Could not connect to the server. Please check your internet connection and try again.");
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RIPPLE EFFECT (MD3)
+// ══════════════════════════════════════════════════════════════
+function addRipple(e, el) {
+  if (!e || !el) return;
+  const rect = el.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+  const y = (e.clientY || rect.top  + rect.height / 2) - rect.top  - size / 2;
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+  el.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  UPDATE CONTACT LINKS
+// ══════════════════════════════════════════════════════════════
+function updateContactLinks() {
+  document.querySelectorAll(".cta-email").forEach(el => el.href = "mailto:" + CONTACT.email);
+  document.querySelectorAll(".cta-phone").forEach(el => el.href = "tel:" + CONTACT.phone);
+  document.querySelectorAll(".cta-wa").forEach(el => el.href = "https://wa.me/" + CONTACT.whatsapp.replace(/\D/g, ""));
+  document.querySelectorAll(".cta-fb").forEach(el => el.href = CONTACT.facebook);
+  document.querySelectorAll(".cta-footer-btn[aria-label='Email']").forEach(el => el.href = "mailto:" + CONTACT.email);
+  document.querySelectorAll(".cta-footer-btn[aria-label='Call']").forEach(el => el.href = "tel:" + CONTACT.phone);
+  document.querySelectorAll(".cta-footer-btn[aria-label='WhatsApp']").forEach(el => el.href = "https://wa.me/" + CONTACT.whatsapp.replace(/\D/g, ""));
+  document.querySelectorAll(".cta-footer-btn[aria-label='Facebook']").forEach(el => el.href = CONTACT.facebook);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  APP INIT
+// ══════════════════════════════════════════════════════════════
+async function appInit() {
+  // Init IndexedDB
+  await initDB().catch(console.warn);
+
+  // Restore user from IndexedDB
+  await loadUserFromDB();
+
+  // Build hero from data
+  buildHero(SLIDES_DATA);
+
+  // Update contact links
+  updateContactLinks();
+
+  // Check online status
+  updateOnlineStatus();
+
+  // If user was already blocked from attendance, show install button context
+  if (isBlocked("att") && currentUser.name) {
+    showSnackbar(`Welcome back, ${currentUser.name}! 👋`);
+  }
+
+  // Remove loading screen
+  setTimeout(() => {
+    const loader = document.getElementById("app-loader");
+    loader.classList.add("done");
+    setTimeout(() => loader.remove(), 500);
+  }, 800);
+}
+
+appInit();
+</script>
+</body>
+</html>
